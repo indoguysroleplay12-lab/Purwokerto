@@ -1,0 +1,13 @@
+name: Build Purwokerto 3D
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 build_purwokerto.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: purwokerto-3d
+          path: output/
